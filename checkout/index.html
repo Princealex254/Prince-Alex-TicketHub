@@ -261,13 +261,32 @@ body.checkout-page{background:
   .checkout-heading{padding-top:24px!important}
   .checkout-heading > div:nth-child(2){display:block}
   .secure-pill{margin-top:14px}
-  .steps-mini{overflow:hidden;font-size:.68rem}
-  .steps-mini span{padding:5px 3px}
+  .checkout-page .logo-txt small{display:none}
+  .checkout-page .logo-txt strong{font-size:.84rem}
+  .checkout-page .sh-in{min-height:58px}
+  .steps-mini{overflow:hidden;font-size:.68rem;margin-left:-4px;margin-right:-4px}
+  .steps-mini span{padding:5px 4px;white-space:nowrap}
   .steps-mini span::before{margin-right:3px;width:8px;height:8px}
+  .checkout-heading h1{font-size:clamp(1.75rem,8vw,2.2rem)}
+  .checkout-heading p{font-size:.92rem;max-width:34rem}
   .checkout{gap:16px;padding-top:14px}
   .checkout > section.card,.checkout > aside.card{padding:22px 18px}
+  .checkout > section.card h2{font-size:1.28rem!important}
+  .checkout .field{margin-bottom:15px}
+  .checkout .divider{margin:21px 0 18px}
+  .checkout .trust-line{font-size:.76rem;padding:10px}
   .checkout-trust{grid-template-columns:1fr}
-  .checkout-trust span{flex-direction:row;justify-content:center}
+  .checkout-trust{margin-top:16px;padding-top:14px}
+  .checkout-trust span{flex-direction:row;justify-content:center;gap:6px}
+  .checkout-trust strong{font-size:.82rem}
+  .checkout-trust span{font-size:.7rem}
+  .checkout-page .sf{margin-top:32px;padding-top:28px}
+  .checkout-page .sf-grid{display:block}
+  .checkout-page .sf-grid>div:not(:first-child){display:none}
+  .checkout-page .sf-grid>div:first-child p{max-width:none;margin-bottom:0}
+  .checkout-page .sf-bottom{margin-top:20px;display:block}
+  .checkout-page .sf-bottom span{display:block}
+  .checkout-page .sf-bottom span+span{margin-top:5px}
 }
 </style></head>
 <body class="checkout-page"><header class="sh">
@@ -287,11 +306,11 @@ body.checkout-page{background:
   </div>
 </header><main id="main">
   <div class="container checkout-heading">
-    <div class="steps-mini" aria-label="Checkout progress"><span>1. Choose tickets</span><span aria-current="step">2. Your details</span><span>3. Payment</span><span>4. Ticket</span></div>
+    <div class="steps-mini" aria-label="Checkout progress"><span>1. Tickets</span><span aria-current="step">2. Details</span><span>3. Payment</span><span>4. Ticket</span></div>
     <div>
       <div class="eyebrow">Almost there</div>
-      <h1>Complete your booking</h1>
-      <p class="muted" style="margin:0">Secure your place in less than a minute. Your ticket will be issued to the attendee details below.</p>
+      <h1>Finish your booking</h1>
+      <p class="muted" style="margin:0">Enter your details and get your ticket in under a minute.</p>
     </div>
     <span class="secure-pill">Secure checkout</span>
   </div>
@@ -303,19 +322,19 @@ body.checkout-page{background:
       <form id="checkoutForm" novalidate>
         <div class="field">
           <label for="full_name">Full name</label>
-          <input id="full_name" type="text" autocomplete="name" required maxlength="120" placeholder="As it should appear on the ticket" />
+          <input id="full_name" type="text" autocomplete="name" required maxlength="120" placeholder="Name on the ticket" />
           <p class="err hidden" data-for="full_name"></p>
         </div>
         <div class="field">
           <label for="email">Email address</label>
           <input id="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@example.com" />
-          <p class="hint">Your ticket confirmation and ticket link are sent here.</p>
+          <p class="hint">Your ticket will be sent here.</p>
           <p class="err hidden" data-for="email"></p>
         </div>
         <div class="field">
           <label for="phone">Phone number</label>
           <input id="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="07XX XXX XXX" />
-          <p class="hint">Used for entry verification and event updates.</p>
+          <p class="hint">Used for payment updates.</p>
           <p class="err hidden" data-for="phone"></p>
         </div>
         <div class="field" id="turnstileHost"></div>
@@ -324,7 +343,7 @@ body.checkout-page{background:
       <div id="otpBlock" class="hidden">
         <hr class="divider" />
         <h3 style="font-size:1rem">Verify your email</h3>
-        <p class="small muted" style="margin-bottom:12px">We sent a 6-digit verification code to <strong id="otpEmail">your email address</strong>. Enter it below to claim your free ticket.</p>
+        <p class="small muted" style="margin-bottom:12px">Enter the 6-digit code sent to <strong id="otpEmail">your email address</strong>.</p>
         <div class="field">
           <label for="otpCode">Verification code</label>
           <input id="otpCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" style="max-width:230px;letter-spacing:7px;font-weight:700;font-size:1.1rem" />
@@ -337,7 +356,7 @@ body.checkout-page{background:
           <button class="btn btn-ghost btn-sm" type="button" id="otpResendBtn">Resend code</button>
           <button class="btn btn-ghost btn-sm" type="button" id="otpBackBtn">Change my details</button>
         </div>
-        <p class="tiny faint" style="margin:12px 0 0">Free tickets are limited per email address for this event, and repeated requests from one connection are throttled automatically.</p>
+        <p class="tiny faint" style="margin:12px 0 0">Codes expire after 5 minutes.</p>
       </div>
       <div id="doneBlock" class="hidden">
         <hr class="divider" />
@@ -350,9 +369,9 @@ body.checkout-page{background:
       <div id="payBlock">
       <hr class="divider" />
       <h3 style="font-size:1rem" id="payTitle">Payment</h3>
-      <p class="small muted" id="payHow">Pay securely to complete your order.</p>
-      <div class="trust-line" id="payTrust">Your order is only marked paid after the payment provider confirms the payment to our servers.</div>
-      <div class="trust-line" id="payTrust2">Card and mobile money details are entered with the payment provider and never touch this website.</div>
+      <p class="small muted" id="payHow">Pay securely by card or mobile money.</p>
+      <div class="trust-line" id="payTrust">Payment is confirmed securely by our payment partner.</div>
+      <div class="trust-line" id="payTrust2">Your card or mobile money details stay with the payment provider.</div>
       </div>
       <div id="stkPanel" class="hidden" role="status" aria-live="polite" style="margin:14px 0 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface,#fff)">
         <strong id="stkTitle">Check your phone</strong>
@@ -360,12 +379,12 @@ body.checkout-page{background:
         <p class="tiny faint" style="margin:8px 0 0" id="stkHint">This page updates by itself. You can leave it open while you approve the payment.</p>
       </div>
       <button class="btn btn-primary btn-block btn-lg" type="button" id="payBtn" style="margin-top:18px">Pay now</button>
-      <p class="tiny faint" id="termsLine" style="margin:12px 0 0">By paying you accept our <a href="/terms/" target="_blank" rel="noopener">Terms of Service</a> and the organizer's event terms.</p>
+      <p class="tiny faint" id="termsLine" style="margin:12px 0 0">By paying, you accept our <a href="/terms/" target="_blank" rel="noopener">Terms</a> and the event terms.</p>
       <a class="back-link" href="#" id="backLink">&larr; Back to the event</a>
       <div class="checkout-trust" aria-label="Checkout benefits">
-        <span><strong>Secure</strong>Encrypted payment</span>
-        <span><strong>Fast</strong>Instant confirmation</span>
-        <span><strong>Helpful</strong>Support when you need it</span>
+        <span><strong>Secure</strong>Protected payment</span>
+        <span><strong>Fast</strong>Quick confirmation</span>
+        <span><strong>Helpful</strong>Support available</span>
       </div>
     </section>
     <aside class="card pad-lg" aria-labelledby="orderTitle">
@@ -383,7 +402,7 @@ body.checkout-page{background:
           <span class="logo-mark" aria-hidden="true">PAT</span>
           <span class="logo-txt" style="color:#fff"><strong>Prince Alex TicketHub</strong><small style="color:#8A93A6">Powered by Prince Alex Digital</small></span>
         </div>
-        <p class="small" style="color:#8A93A6;max-width:310px">Event ticketing for Kenya. Discover events, sell tickets online and manage attendance from one place.</p>
+        <p class="small" style="color:#8A93A6;max-width:310px">Simple event ticketing for Kenya.</p>
       </div>
       <div><h4>Platform</h4><a href="/events/">Events</a><a href="/sell-your-tickets/">Sell Your Event</a><a href="/organizer/">For Organizers</a><a href="/ticket/">My Ticket</a><a href="/check-ticket/">Check Ticket</a></div>
       <div><h4>Company</h4><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/login/">Sign in</a></div>
@@ -765,23 +784,23 @@ function paintPayCopy(){
   const key = ownerMode ? "" : String((EVENT && EVENT.payment_provider) || "").toLowerCase();
   const how = $("#payHow"), btn = $("#payBtn");
   if(key === "payhero"){
-    if(how) how.textContent = "You will get an M-Pesa prompt on your phone. Enter your PIN to approve the payment.";
+    if(how) how.textContent = "Approve the M-Pesa prompt on your phone.";
     if(btn) btn.textContent = "Pay with M-Pesa";
   } else if(key === "pesapal"){
-    if(how) how.textContent = "You will be redirected to Pesapal to pay securely with card or mobile money.";
+    if(how) how.textContent = "You'll be redirected to Pesapal for card or mobile money.";
     if(btn) btn.textContent = "Pay with Pesapal";
   } else if(key === "paystack"){
-    if(how) how.textContent = "You will be redirected to Paystack to pay securely with card or mobile money.";
+    if(how) how.textContent = "You'll be redirected to Paystack for card or mobile money.";
     if(btn) btn.textContent = "Pay with Paystack";
   } else {
-    if(how) how.textContent = "Pay securely to complete your order with card or mobile money.";
+    if(how) how.textContent = "Pay by card or mobile money.";
     if(btn) btn.textContent = "Pay now";
   }
   /* Owner payment mode: money goes to the platform owner's merchant account, so
      the paybill or merchant name shown by the gateway may not match the
      organizer. Saying it up front avoids a "who am I paying?" drop-off. */
   if(how && String((EVENT && EVENT.payment_mode) || "").toLowerCase() === "owner"){
-    how.textContent += " Payments for this event are collected securely by the platform's payment partner.";
+    how.textContent += " Payment is handled by our secure payment partner.";
   }
 }
 function reconcile(){
@@ -845,7 +864,7 @@ function enterFreeMode(){
   FREE_MODE = true;
   const note = $("#freeNote");
   if(note){
-    note.innerHTML = "<strong>This is a free ticket.</strong> Nothing is charged. We email a single-use code to confirm your address, then your ticket is issued immediately.";
+    note.innerHTML = "<strong>Free ticket.</strong> We email a one-time code to confirm your address.";
     note.classList.remove("hidden");
   }
   const pay = $("#payBlock"); if(pay) pay.classList.add("hidden");
