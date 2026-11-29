@@ -145,6 +145,33 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,70,229,.35);ou
 .result.ok{background:var(--okbg);border-color:#BFE6D7}.result.ok .headline{color:var(--okink)}
 .result.err{background:var(--errbg);border-color:#F3C5C1}.result.err .headline{color:var(--errink)}
 .result.warn{background:var(--warnbg);border-color:#F3D9AE}.result.warn .headline{color:var(--warnink)}
+.result .result-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--infobg);color:var(--brand-700);font-size:1.2rem;font-weight:800;margin-bottom:14px}
+.result.ok .result-icon{background:#CFF1E4;color:var(--okink)}.result.err .result-icon{background:#F8D4D0;color:var(--errink)}.result.warn .result-icon{background:#FBE3BE;color:var(--warnink)}
+.result.pop{animation:resultPop .35s ease-out}.result.ok.pop{box-shadow:0 12px 30px rgba(4,103,74,.12)}
+@keyframes resultPop{0%{transform:scale(.985);opacity:.7}100%{transform:scale(1);opacity:1}}
+.gate-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin:2px 0 20px}
+.gate-head h2{font-size:clamp(1.35rem,2.4vw,1.8rem);margin-bottom:5px}
+.gate-head p{color:var(--muted);margin:0;max-width:620px}
+.live-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--pill);background:#E8F7F1;color:var(--okink);font-size:.78rem;font-weight:700;white-space:nowrap}
+.live-pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#12B981;box-shadow:0 0 0 4px rgba(18,185,129,.14)}
+.quick-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.quick-stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;display:flex;align-items:center;gap:11px}
+.quick-stat .stat-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--infobg);color:var(--brand-700);font-weight:800}
+.quick-stat strong{display:block;font-size:1.1rem;line-height:1.1}.quick-stat span{display:block;font-size:.73rem;color:var(--muted);margin-top:3px}
+.event-picker{border:1px solid #D9DCFF;background:linear-gradient(135deg,#fff 0%,#F7F7FF 100%);box-shadow:0 8px 24px rgba(79,70,229,.06)}
+.event-picker .panel-body{padding:18px 20px}
+.event-label{display:flex;align-items:center;gap:8px;font-size:.76rem;color:var(--brand-700);font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.event-label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand-600)}
+.viewport{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.viewport::after{content:"";position:absolute;inset:14%;border:1px solid rgba(255,255,255,.2);border-radius:18px;pointer-events:none}
+.reticle{animation:reticlePulse 2.2s ease-in-out infinite}
+@keyframes reticlePulse{0%,100%{transform:scale(1);opacity:.72}50%{transform:scale(1.025);opacity:1}}
+.scan-ready{display:inline-flex;align-items:center;gap:6px;color:var(--okink);font-weight:700}
+.scan-ready::before{content:"";width:7px;height:7px;border-radius:50%;background:#12B981}
+.shortcut{display:inline-flex;align-items:center;gap:5px;font-size:.75rem;color:var(--faint)}
+.shortcut kbd{font:inherit;background:#F1F3F9;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:var(--ink2)}
+@media(max-width:640px){.quick-stats{grid-template-columns:1fr 1fr}.quick-stat:last-child{grid-column:1/-1}.event-picker .panel-body{padding:16px}.gate-head{margin-bottom:16px}}
+@media(prefers-reduced-motion:reduce){.reticle,.result.pop{animation:none}}
 .log{margin-top:16px}
 .log ul{list-style:none;padding:0;margin:0;max-height:280px;overflow:auto}
 .log li{padding:10px 0;border-bottom:1px solid var(--line);font-size:.86rem;display:flex;justify-content:space-between;gap:10px}
@@ -207,11 +234,21 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,70,229,.35);ou
 </header>
 <main class="main" id="main">
   <div id="pageAlert" class="alert hidden" role="alert"></div>
-  <section class="panel" style="margin-top:0">
+  <div class="gate-head">
+    <div><div class="eyebrow">Entry control</div><h2>Make every arrival feel effortless.</h2><p>Scan, review, and admit guests with confidence. The ticket is never checked in until you confirm it.</p></div>
+    <span class="live-pill">Gate is live</span>
+  </div>
+  <div class="quick-stats" aria-label="Session summary">
+    <div class="quick-stat"><span class="stat-icon" aria-hidden="true">✓</span><div><strong id="admittedCount">0</strong><span>Admitted this session</span></div></div>
+    <div class="quick-stat"><span class="stat-icon" aria-hidden="true">↗</span><div><strong id="scanCount">0</strong><span>Tickets reviewed</span></div></div>
+    <div class="quick-stat"><span class="stat-icon" aria-hidden="true">⌘</span><div><strong>Fast lane</strong><span>Press <span class="shortcut"><kbd>/</kbd> to search</span></span></div></div>
+  </div>
+  <section class="panel event-picker" style="margin-top:0">
     <div class="panel-body" style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end">
       <div class="field" style="margin:0;min-width:280px;flex:1 1 320px">
-        <label for="eventSelect">Event</label>
-        <select id="eventSelect"><option value="">Select the event you are admitting</option></select>
+        <div class="event-label">Choose your active event</div>
+        <label for="eventSelect" class="hidden">Event</label>
+        <select id="eventSelect" aria-label="Event to admit guests into"><option value="">Select the event you are admitting</option></select>
       </div>
       <div class="small muted" id="eventMeta">&nbsp;</div>
       <div id="eventState" class="hidden" style="flex:1 1 100%;margin-top:4px"></div>
@@ -232,7 +269,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,70,229,.35);ou
         </div>
         <p class="hint" id="cameraNote">Camera access needs HTTPS or localhost and browser permission. QR scanning depends on browser support.</p>
         <hr class="divider" />
-        <h3 style="font-size:.98rem">Manual ticket lookup</h3>
+        <div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap"><h3 style="font-size:.98rem;margin-bottom:4px">Manual ticket lookup</h3><span class="shortcut">Shortcut <kbd>/</kbd></span></div>
         <p class="small muted">Look up the ticket first to review the attendee details. It will only be checked in after you confirm. Type the ticket number printed on the ticket, for example PAT-8H2K4M9Q.</p>
         <form id="manualForm" style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
           <div class="field" style="margin:0;flex:1 1 240px"><label for="ticketNumber">Ticket number</label><input id="ticketNumber" type="text" placeholder="PAT-XXXXXXXX" autocomplete="off" /></div>
@@ -242,6 +279,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,70,229,.35);ou
     </section>
     <section aria-label="Check-in result">
       <div class="result" id="resultPanel" aria-live="assertive">
+        <div class="result-icon" id="resultIcon" aria-hidden="true">⌁</div>
         <div class="headline" id="resultHeadline" tabindex="-1">Ready to scan</div>
         <p class="small muted" id="resultText" style="margin:0">Select an event, then scan a ticket or enter a ticket number. Every ticket is validated by our servers.</p>
         <div id="resultBody" style="margin-top:14px"></div>
@@ -511,6 +549,11 @@ const eventId = () => $("#eventSelect").value;
 function showResult(kind, headline, text, bodyHtml){
   const panel = $("#resultPanel");
   panel.className = "result " + (kind || "");
+  panel.classList.remove("pop");
+  void panel.offsetWidth;
+  panel.classList.add("pop");
+  const icon = $("#resultIcon");
+  if(icon) icon.textContent = kind === "ok" ? "✓" : (kind === "warn" ? "!" : (kind === "err" ? "×" : "⌁"));
   $("#resultHeadline").textContent = headline;
   $("#resultText").textContent = text || "";
   $("#resultBody").innerHTML = bodyHtml || "";
@@ -533,6 +576,8 @@ function logRow(kind, label, detail){
 function renderLog(){
   const list = $("#logList");
   $("#logCount").textContent = session.length + (session.length === 1 ? " check" : " checks");
+  $("#scanCount").textContent = String(session.length);
+  $("#admittedCount").textContent = String(session.filter(s => s.kind === "ok").length);
   if(!session.length){ list.innerHTML = "<li class=\"muted\">No tickets checked in yet.</li>"; return; }
   list.innerHTML = session.map(s => {
     const colour = s.kind === "ok" ? "var(--okink)" : (s.kind === "warn" ? "var(--warnink)" : "var(--errink)");
@@ -832,9 +877,23 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("#manualForm").addEventListener("submit", e => {
     e.preventDefault();
     const input = $("#ticketNumber");
-    const value = input.value.trim();
+    const value = input.value.trim().toUpperCase();
+    input.value = value;
     if(!value){ toast("Enter a ticket number", "err"); return; }
     lookupCode(value);
+  });
+  $("#ticketNumber").addEventListener("input", e => { e.target.value = e.target.value.toUpperCase(); });
+  document.addEventListener("keydown", e => {
+    if(e.key === "/" && document.activeElement !== $("#ticketNumber") && document.activeElement !== $("#eventSelect")){
+      e.preventDefault();
+      $("#ticketNumber").focus();
+    }
+    if(e.key === "Escape" && pendingReviewCode && !busy){
+      pendingReviewCode = "";
+      $("#scanStatus").textContent = scanning ? "Scanning" : "Camera off";
+      showResult("", "Ready to scan", "The review was cleared. Scan or enter another ticket.", "");
+      toast("Review cleared", "ok");
+    }
   });
   renderLog();
 });
