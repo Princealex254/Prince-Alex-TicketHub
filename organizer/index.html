@@ -55,21 +55,43 @@ section{padding:44px 0}
 @media(max-width:960px){.burger{display:grid}.nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:var(--sh2);display:none;flex-direction:column;align-items:stretch;gap:2px;padding:10px 14px 16px}.nav.open{display:flex}.nav a{padding:13px 12px;border-radius:12px}}
 /* Hero banner: hero1.png sits behind a dark scrim (same treatment as the
    homepage .hero) so the heading, lead and CTA buttons stay readable. */
-.hero{position:relative;overflow:hidden;padding:48px 0 44px;background:#0B1220;border-bottom:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;padding:76px 0 72px;background:#0B1220;border-bottom:1px solid var(--line)}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
 .hero-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,32,.95) 0%,rgba(11,18,32,.89) 38%,rgba(11,18,32,.62) 68%,rgba(11,18,32,.5) 100%)}
 .hero>.container{position:relative;z-index:1}
+.hero-copy{max-width:680px}
 .hero .eyebrow{color:#C7D2FE}
-.hero h1{color:#fff}
+.hero h1{color:#fff;font-size:clamp(2.4rem,5.6vw,4.4rem);max-width:700px;letter-spacing:-.055em}
 .hero .lead{color:#DCE2F0}
+.hero-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px;color:#C3CADE;font-size:.82rem}
+.hero-meta span{display:inline-flex;align-items:center;gap:7px}
+.hero-meta span+span::before{content:"";width:4px;height:4px;border-radius:50%;background:#7C8AA5}
 @media(max-width:860px){
-  .hero{padding:36px 0 32px}
+  .hero{padding:52px 0 48px}
   .hero-bg{object-position:62% 40%}
   .hero-scrim{background:linear-gradient(180deg,rgba(11,18,32,.85) 0%,rgba(11,18,32,.7) 55%,rgba(11,18,32,.9) 100%)}
 }
 .lead{max-width:640px;color:var(--muted)}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.step-n{width:34px;height:34px;border-radius:10px;background:var(--infobg);color:var(--brand-700);display:grid;place-items:center;font-weight:700;margin-bottom:12px}
+.step-n{width:38px;height:38px;border-radius:12px;background:var(--infobg);color:var(--brand-700);display:grid;place-items:center;font-weight:800;margin-bottom:16px;box-shadow:0 0 0 6px #F8F9FF}
+.section-intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:24px}
+.section-intro p{max-width:420px;margin:0}
+.feature-card{position:relative;min-height:190px;padding:24px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.feature-card:hover{transform:translateY(-4px);box-shadow:var(--sh3)}
+.feature-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(135deg,#EEF2FF,#F5F3FF);color:var(--brand-700);margin-bottom:20px}
+.feature-icon svg{width:21px;height:21px}
+.feature-card p{max-width:280px}
+.process{counter-reset:process}
+.process article{position:relative;padding-left:4px}
+.process article:not(:last-child)::after{content:"";position:absolute;left:19px;top:56px;bottom:-20px;width:1px;background:linear-gradient(var(--brand-600),var(--line))}
+.trust-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin-top:-18px;position:relative;z-index:2;box-shadow:var(--sh2)}
+.trust-item{background:#fff;padding:19px 22px}
+.trust-item strong{display:block;font-size:1.02rem}
+.trust-item span{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
+.quote-card{background:linear-gradient(135deg,#EEF2FF,#F8F7FF);border:1px solid #DDE3FF;border-radius:var(--r-lg);padding:26px}
+.quote-card p{font-size:1.08rem;color:var(--ink2);margin-bottom:16px}
+.quote-card strong{font-size:.85rem}
+@media(max-width:700px){.section-intro{display:block}.section-intro p{margin-top:8px}.trust-strip{grid-template-columns:1fr;margin-top:-10px}}
 .check{list-style:none;padding:0;margin:0}
 .check li{position:relative;padding-left:26px;margin-bottom:10px;font-size:.92rem;color:var(--ink2)}
 .check li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:8px;border-left:2.5px solid var(--brand-600);border-bottom:2.5px solid var(--brand-600);transform:rotate(-45deg)}
@@ -110,33 +132,44 @@ section{padding:44px 0}
     <img class="hero-bg" src="/hero1.png" alt="Golden digital tickets and a glowing smartphone in front of a concert crowd at night" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async" />
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="container">
-      <p class="eyebrow">For organizers</p>
-      <h1>Have an event? Sell tickets the simple way.</h1>
-      <p class="lead">Prince Alex TicketHub gives you a clean event page, online payments, digital tickets with QR codes and a dashboard for every order and attendee.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/register/?role=organizer">Create Your Event</a>
-        <a class="btn btn-ghost" href="/login/">Sign in</a>
+      <div class="hero-copy">
+        <p class="eyebrow">The modern way to run your event</p>
+        <h1>Turn your next event into a sold-out experience.</h1>
+        <p class="lead">Create a polished event page, collect payments securely and manage every ticket from one calm, powerful workspace.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/register/?role=organizer">Create Your Event</a>
+          <a class="btn btn-ghost" href="/login/">Sign in</a>
+        </div>
+        <div class="hero-meta" aria-label="Platform benefits">
+          <span>✓ No setup fees</span><span>Secure Paystack payments</span><span>QR check-in included</span>
+        </div>
       </div>
     </div>
   </section>
+  <div class="container">
+    <div class="trust-strip" aria-label="Organizer platform highlights">
+      <div class="trust-item"><strong>One clean workspace</strong><span>Events, sales and attendees in one place</span></div>
+      <div class="trust-item"><strong>Built for Kenya</strong><span>Local payments and mobile-first experiences</span></div>
+      <div class="trust-item"><strong>Ready for the gate</strong><span>Fast QR scanning with manual fallback</span></div>
+    </div>
+  </div>
   <section>
     <div class="container">
-      <div class="sec-head" style="margin-bottom:20px"><div><p class="eyebrow">What you get</p><h2>Everything you need to run ticketing</h2></div></div>
+      <div class="section-intro"><div><p class="eyebrow">Everything in one place</p><h2>Less admin. More focus on your event.</h2></div><p class="muted small">A premium ticketing experience for the people behind the best events.</p></div>
       <div class="grid g3">
-        <article class="card pad"><h3>Event pages that sell</h3><p class="muted small" style="margin:0">Upload a poster, describe the event, set venue and times, and publish. Your page is fast, mobile-first and search friendly.</p></article>
-        <article class="card pad"><h3>Flexible ticket types</h3><p class="muted small" style="margin:0">Early Bird, Regular, VIP, VVIP or your own naming. Control price, quantity and sales windows per ticket type.</p></article>
-        <article class="card pad"><h3>Secure online payments</h3><p class="muted small" style="margin:0">Customers pay through Paystack. Card and mobile money options are shown on the Paystack checkout.</p></article>
-        <article class="card pad"><h3>Digital tickets &amp; QR codes</h3><p class="muted small" style="margin:0">Each paid ticket carries a unique code. Staff scan at the gate and the server confirms validity instantly.</p></article>
-        <article class="card pad"><h3>Orders and attendees</h3><p class="muted small" style="margin:0">Filter orders by status, search attendees, and export your attendee list to CSV for your records.</p></article>
-        <article class="card pad"><h3>Gate check-in</h3><p class="muted small" style="margin:0">Give staff access to a single event check-in tool with a manual lookup fallback when a phone is cracked or offline.</p></article>
+        <article class="card feature-card"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h4"/></svg></div><h3>Event pages that sell</h3><p class="muted small" style="margin:0">Upload a poster, add the details and publish a fast, mobile-first page that looks ready from day one.</p></article>
+        <article class="card feature-card"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></div><h3>Flexible ticket types</h3><p class="muted small" style="margin:0">Shape Early Bird, Regular, VIP and VVIP tickets with your own prices, quantities and sales windows.</p></article>
+        <article class="card feature-card"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M8 15h3"/></svg></div><h3>Secure online payments</h3><p class="muted small" style="margin:0">Let guests pay through Paystack with card and mobile money options at checkout.</p></article>
+        <article class="card feature-card"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4v4H5zM15 4h4v4h-4zM5 16h4v4H5zM15 16h4v4h-4z"/><path d="M13 4v5h-3M4 13h5v-3M20 13h-5v-3M13 20v-5h-3"/></svg></div><h3>Digital tickets &amp; QR codes</h3><p class="muted small" style="margin:0">Every paid ticket gets a unique code your team can scan and validate instantly at the gate.</p></article>
+        <article class="card feature-card"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 19c.6-3 2.6-4.5 6-4.5s5.4 1.5 6 4.5M15 14.5c2.8-.1 4.8 1.4 5.5 4.5"/></svg></div><h3>Orders and attendees</h3><p class="muted small" style="margin:0">Search orders, manage attendees and export your list when you need a clear record.</p></article>
+        <article class="card feature-card"><div class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/></svg></div><h3>Confident check-in</h3><p class="muted small" style="margin:0">Give staff a simple check-in tool with manual lookup when the unexpected happens.</p></article>
       </div>
     </div>
   </section>
   <section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="container">
-      <p class="eyebrow">Getting started</p>
-      <h2>Live in three steps</h2>
-      <div class="grid g3" style="margin-top:18px">
+      <div class="section-intro"><div><p class="eyebrow">A simple path to launch</p><h2>From idea to open doors.</h2></div><p class="muted small">You stay in control at every step. We keep the workflow clear.</p></div>
+      <div class="grid g2 process" style="margin-top:18px">
         <article><div class="step-n">1</div><h3>Create your organizer account</h3><p class="muted small" style="margin:0">Register with your name, email and phone, then add your business details in organizer settings.</p></article>
         <article><div class="step-n">2</div><h3>Build your event</h3><p class="muted small" style="margin:0">Add the poster, venue, date and description, then create your ticket types with prices and quantities.</p></article>
         <article><div class="step-n">3</div><h3>Submit for approval</h3><p class="muted small" style="margin:0">Switch the event to active - that submits it to the platform team, who review it and approve it before it goes on sale.</p></article>
@@ -165,6 +198,10 @@ section{padding:44px 0}
           <li>A used ticket shows the original check-in time, so duplicates are caught.</li>
           <li>Print or share a manual lookup list for the entrance as a fallback.</li>
         </ul>
+      </div>
+      <div class="quote-card">
+        <p>“The polished front door for your event, with the operational detail you need behind it.”</p>
+        <strong>Everything your guests see. Everything your team needs.</strong>
       </div>
     </div>
   </section>
