@@ -436,7 +436,7 @@ function renderRows(items){
   if(!items.length){ body.innerHTML = ""; return false; }
   body.innerHTML = items.map(ev => {
     const poster = safeUrl(ev.poster_url);
-    const id = encodeURIComponent(ev.id || "");
+    const id = encodeURIComponent(ev.id || ev.event_id || "");
     return "<tr>"
       + "<td><div class=\"row-flex\">" + (poster ? "<img class=\"tbl-thumb\" src=\"" + esc(poster) + "\" alt=\"\" loading=\"lazy\" />" : "") + "<div><strong>" + esc(ev.title || "Untitled") + "</strong><div class=\"tiny muted\">" + esc([ev.venue, ev.location].filter(Boolean).join(", ")) + "</div></div></div></td>"
       + "<td>" + esc(fmtDate(ev.event_date)) + "<div class=\"tiny muted\">" + esc(fmtTime(ev.start_time)) + "</div></td>"

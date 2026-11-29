@@ -168,6 +168,9 @@ function bootScript(name){
       && /value="owner"/.test(ee) && /value="own"/.test(ee));
     ck("edit-event loads and saves payment_mode",
       /payment_mode === "owner"/.test(ee) && /payment_mode: \$\("#payment_mode"\)/.test(ee));
+    ck("organizer event editing preserves the event id",
+      /param\("event"\) \|\| param\("event_id"\) \|\| param\("id"\)/.test(ee)
+        && /ev\.id \|\| ev\.event_id/.test(PAGES["organizer-events/index.html"]));
     var eeDups = duplicateIds("edit-event/index.html");
     ck("edit-event has no duplicate element ids", eeDups.length === 0, eeDups.join(", "));
 

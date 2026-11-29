@@ -537,7 +537,7 @@ function setText(sel, value){ const el = $(sel); if(el) el.textContent = value; 
 const CATEGORY_FALLBACK = ["Music","Conferences","Sports","Church","Education","Business","Community","Other"];
 const MAX_POSTER_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = ["image/jpeg","image/png","image/webp"];
-const EVENT_ID = param("event") || param("id");
+const EVENT_ID = param("event") || param("event_id") || param("id");
 let posterFile = null;
 let current = null;
 
