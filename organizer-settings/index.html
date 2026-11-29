@@ -178,6 +178,45 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,70,229,.35);ou
   .who{min-width:0}
   .who .small{max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
+.topbar-copy{min-width:0}
+.topbar-copy .eyebrow{margin:0 0 1px;font-size:.62rem;color:var(--brand-600)}
+.topbar-copy h1{font-size:1.2rem}
+.main{width:100%;max-width:1540px;margin:0 auto;padding:clamp(20px,3vw,42px) clamp(16px,3vw,48px) 56px}
+.topbar{padding:14px clamp(16px,3vw,48px);background:rgba(255,255,255,.88);backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(16,24,40,.03)}
+.panel{box-shadow:0 8px 26px rgba(16,24,40,.045);transition:box-shadow .2s ease,border-color .2s ease}
+.panel:hover{border-color:#D9DDF0;box-shadow:0 14px 34px rgba(16,24,40,.07)}
+.panel-head{padding:18px 22px;background:linear-gradient(180deg,#fff,#FCFCFE)}
+.panel-body{padding:22px}
+.side{background:linear-gradient(180deg,#0B1220 0%,#111A2E 100%);box-shadow:12px 0 28px rgba(11,18,32,.06)}
+.two-col{gap:clamp(20px,2.4vw,32px)}
+.pay-card{padding:16px;border-radius:16px;background:linear-gradient(180deg,#fff,#FBFCFF);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.pay-card:hover{transform:translateY(-2px);border-color:#C9CEF0;box-shadow:0 10px 22px rgba(16,24,40,.07)}
+.pay-card.is-active{border-color:var(--brand-600);box-shadow:0 0 0 1px var(--brand-600) inset,0 10px 24px rgba(79,70,229,.08)}
+.pay-card-config summary{padding:8px 0}
+.btn:focus-visible,.side a:focus-visible,.side-toggle:focus-visible,.pay-card-config summary:focus-visible{outline:3px solid rgba(124,58,237,.3);outline-offset:2px}
+input,select,textarea{transition:border-color .16s ease,box-shadow .16s ease}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(79,70,229,.1)}
+@media(min-width:1440px){
+  .app{grid-template-columns:276px minmax(0,1fr)}
+  .side{padding-left:20px;padding-right:20px}
+  .two-col{grid-template-columns:minmax(0,1.35fr) minmax(360px,.65fr)}
+}
+@media(max-width:900px){
+  .main{padding-top:18px;padding-bottom:38px}
+  .panel-head{padding:16px 18px}
+  .panel-body{padding:18px}
+}
+@media(max-width:560px){
+  .main{padding:12px 12px 30px}
+  .panel-head{padding:15px 16px}
+  .panel-body{padding:16px}
+  .topbar-copy h1{font-size:1.08rem}
+  .topbar-copy .eyebrow{display:none}
+  .topbar .who .small{display:none}
+  #saveOrg{width:100%}
+  .avatar-row{align-items:flex-start}
+  .pay-card .toolbar .btn{flex:1 1 100%}
+}
 </style></head>
 <body>
 <div class="app"><aside class="side" id="dashboardSide">
@@ -205,7 +244,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,70,229,.35);ou
     </nav>
   </aside><div class="side-backdrop" id="sideBackdrop"></div><div><header class="topbar">
     <button class="side-toggle" type="button" id="sideToggle" aria-label="Open dashboard menu" aria-expanded="false" aria-controls="dashboardSide"><span></span></button>
-    <h1>Settings</h1>
+    <div class="topbar-copy"><p class="eyebrow">Workspace</p><h1>Organizer settings</h1></div>
   <div class="who"><span class="small muted" id="roleLine"></span><span class="avatar" id="whoAvatar" aria-hidden="true">PA</span></div>
 </header>
 <main class="main" id="main">
@@ -624,6 +663,17 @@ async function load(){
     paint(me);
   } catch (err) {
     showAlert(err.code === "NOT_CONFIGURED" ? "info" : "err", err.message);
+    const box = $("#pageAlert");
+    if(box && err.code !== "NOT_CONFIGURED"){
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "btn btn-ghost btn-sm";
+      retry.style.marginTop = "10px";
+      retry.textContent = "Try again";
+      retry.addEventListener("click", () => { retry.disabled = true; retry.textContent = "Retrying..."; load(); });
+      box.appendChild(document.createElement("br"));
+      box.appendChild(retry);
+    }
   }
 }
 function validate(){
@@ -698,14 +748,14 @@ async function save(){
       try { await api("/api/organizer/profile", { method: "PUT", body: { use_owner_payments: ownerDefault } }); }
       catch (err){ toast("Profile saved, but the owner payment default could not be stored yet.", "err"); }
     }
-    showAlert("ok", HAS_ORG ? "Your settings have been saved." : "Your organizer profile is ready.");
+    showAlert("ok", hadProfile ? "Your settings have been saved." : "Your organizer profile is ready.");
     toast("Settings saved", "ok");
     /* Creating the profile is what unlocks the payment section. */
     const payCardsEl = $("#payCards");
     if(payCardsEl && payCardsEl.classList.contains("hidden")){ payCardsEl.classList.remove("hidden"); await loadPayment(); }
   } catch (err) {
     showAlert(err.code === "NOT_CONFIGURED" ? "info" : "err", err.message);
-  } finally { btn.disabled = false; btn.textContent = "Save settings"; }
+  } finally { btn.disabled = false; btn.textContent = saveLabel(); }
 }
 /* ============================================================
    Payment settings - three providers, one Active Payment Provider
