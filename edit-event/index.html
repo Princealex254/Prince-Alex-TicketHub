@@ -751,7 +751,8 @@ async function setStatus(status, confirmMsg){
 async function applyAgreementGate(){
   const sel = $("#status"), note = $("#agreementGate");
   if(!sel) return;
-  try { const data = await api("/api/organizer/agreement/status"); }
+  let data;
+  try { data = await api("/api/organizer/agreement/status"); }
   catch(e){ return; }
   const st = data.state || {};
   if(!st.required) return;
