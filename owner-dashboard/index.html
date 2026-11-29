@@ -1,4 +1,4 @@
-﻿OCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -193,6 +193,24 @@ body{background:radial-gradient(circle at 90% -10%,rgba(99,102,241,.13),transpar
   .topbar h1{font-size:1.05rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .who{min-width:0}
   .who .small{max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(max-width:900px){
+  .main{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+  .panel-head{align-items:flex-start}
+  .panel-head .btn{flex:none}
+}
+@media(max-width:420px){
+  .side{width:min(320px,92vw)}
+  .topbar h1{font-size:1rem}
+  .who .small{display:none}
+  .avatar{width:36px;height:36px}
+  .panel-head{gap:10px}
+  .panel-head .btn{width:100%}
+}
+@media(min-width:1800px){
+  .app{grid-template-columns:300px minmax(0,1fr)}
+  .main{padding-left:clamp(42px,4vw,80px);padding-right:clamp(42px,4vw,80px)}
+  .stats{gap:24px}
 }
 </style></head>
 <body>
