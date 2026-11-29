@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+﻿OCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
@@ -177,9 +177,33 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,70,229,.35);ou
 .ovl-body{padding:14px 22px 18px}
 .ovl-foot{display:flex;gap:10px;justify-content:flex-end;padding:0 22px 20px;flex-wrap:wrap}
 @media(max-width:560px){.ovl{padding:0;align-items:flex-end}.ovl-box{max-width:none;border-radius:var(--r-lg) var(--r-lg) 0 0;max-height:92vh}.ovl-foot .btn{flex:1}}
+
+/* Mobile dashboard navigation */
+.side-toggle{display:none;width:44px;height:44px;flex:none;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;place-items:center;padding:0;color:var(--ink)}
+.side-toggle span,.side-toggle span::before,.side-toggle span::after{content:"";display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative}
+.side-toggle span::before{position:absolute;top:-6px}.side-toggle span::after{position:absolute;top:6px}
+.side-backdrop{display:none}
+@media(max-width:900px){
+  .side-toggle{display:grid}
+  .side{position:fixed;inset:0 auto 0 0;width:min(300px,86vw);height:100dvh;z-index:100;padding:16px 14px;transform:translateX(-105%);transition:transform .2s ease;box-shadow:16px 0 36px rgba(11,18,32,.24)}
+  .side.open{transform:translateX(0)}
+  .side nav{display:block;overflow:visible;padding:0}
+  .side nav a{display:flex;padding:11px 12px}
+  .side h5{display:block}
+  .side-backdrop{position:fixed;inset:0;z-index:90;background:rgba(11,18,32,.52);backdrop-filter:blur(2px)}
+  .side-backdrop.open{display:block}
+  body.menu-open{overflow:hidden}
+  .topbar{position:sticky;top:0;z-index:80}
+}
+@media(max-width:560px){
+  .topbar{gap:8px;padding:10px 12px}
+  .topbar h1{font-size:1.05rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .who{min-width:0}
+  .who .small{max-width:28vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
 </style></head>
 <body>
-<div class="app"><aside class="side">
+<div class="app"><aside class="side" id="dashboardSide">
     <div class="side-brand">
       <a class="logo" href="/" aria-label="Prince Alex TicketHub">
         <span class="logo-mark" aria-hidden="true">PAT</span>
@@ -196,8 +220,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,70,229,.35);ou
       <a href="/owner-settings/">Settings</a>
       <a href="#" id="signOutBtn">Sign out</a>
     </nav>
-  </aside><div>
+  </aside><div class="side-backdrop" id="sideBackdrop"></div><div>
   <header class="topbar">
+    <button class="side-toggle" type="button" id="sideToggle" aria-label="Open dashboard menu" aria-expanded="false" aria-controls="dashboardSide"><span></span></button>
     <h1>All Orders</h1>
     <div class="who">
       <button class="btn btn-ghost btn-sm" type="button" id="exportBtn">Export CSV</button>
@@ -452,6 +477,15 @@ function initShell(){
   if(burger && nav){
     burger.addEventListener("click", () => { const open = nav.classList.toggle("open"); burger.setAttribute("aria-expanded", open ? "true" : "false"); });
     nav.addEventListener("click", e => { if(e.target.tagName === "A"){ nav.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); } });
+  }
+
+  const side = $(".side"), sideToggle = $("#sideToggle"), sideBackdrop = $("#sideBackdrop");
+  const closeSide = () => { if(!side) return; side.classList.remove("open"); if(sideToggle) sideToggle.setAttribute("aria-expanded", "false"); if(sideBackdrop) sideBackdrop.classList.remove("open"); document.body.classList.remove("menu-open"); };
+  if(side && sideToggle && sideBackdrop){
+    sideToggle.addEventListener("click", () => { const open = !side.classList.contains("open"); side.classList.toggle("open", open); sideBackdrop.classList.toggle("open", open); sideToggle.setAttribute("aria-expanded", open ? "true" : "false"); document.body.classList.toggle("menu-open", open); });
+    sideBackdrop.addEventListener("click", closeSide);
+    side.addEventListener("click", e => { if(e.target.closest("a")) closeSide(); });
+    document.addEventListener("keydown", e => { if(e.key === "Escape") closeSide(); });
   }
   const y = $("#year"); if(y) y.textContent = String(new Date().getFullYear());
 }
