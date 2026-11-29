@@ -436,7 +436,15 @@ function renderRows(items){
   if(!items.length){ body.innerHTML = ""; return false; }
   body.innerHTML = items.map(ev => {
     const poster = safeUrl(ev.poster_url);
-    const id = encodeURIComponent(ev.id || ev.event_id || "");
+    const rawId = ev && (ev.id != null ? ev.id : ev.event_id);
+    const id = rawId == null ? "" : String(rawId).trim();
+    const editLink = id
+      ? "<a class=\"btn btn-ghost btn-sm\" href=\"/edit-event/?event=" + encodeURIComponent(id) + "\">Edit</a>"
+      : "<span class=\"btn btn-ghost btn-sm\" aria-disabled=\"true\" style=\"opacity:.55;cursor:not-allowed\">Edit unavailable</span>";
+    const relatedLinks = id
+      ? "<a class=\"btn btn-ghost btn-sm\" href=\"/ticket-types/?event=" + encodeURIComponent(id) + "\">Tickets</a>"
+        + "<a class=\"btn btn-ghost btn-sm\" href=\"/orders/?event=" + encodeURIComponent(id) + "\">Orders</a>"
+      : "";
     return "<tr>"
       + "<td><div class=\"row-flex\">" + (poster ? "<img class=\"tbl-thumb\" src=\"" + esc(poster) + "\" alt=\"\" loading=\"lazy\" />" : "") + "<div><strong>" + esc(ev.title || "Untitled") + "</strong><div class=\"tiny muted\">" + esc([ev.venue, ev.location].filter(Boolean).join(", ")) + "</div></div></div></td>"
       + "<td>" + esc(fmtDate(ev.event_date)) + "<div class=\"tiny muted\">" + esc(fmtTime(ev.start_time)) + "</div></td>"
@@ -444,9 +452,8 @@ function renderRows(items){
       + "<td class=\"t-right\">" + esc(KES(ev.revenue || 0)) + "</td>"
       + "<td>" + badge(ev.status) + "</td>"
       + "<td><div class=\"actions\">"
-      + "<a class=\"btn btn-ghost btn-sm\" href=\"/edit-event/?event=" + id + "\">Edit</a>"
-      + "<a class=\"btn btn-ghost btn-sm\" href=\"/ticket-types/?event=" + id + "\">Tickets</a>"
-      + "<a class=\"btn btn-ghost btn-sm\" href=\"/orders/?event=" + id + "\">Orders</a>"
+      + editLink
+      + relatedLinks
       + "</div></td></tr>";
   }).join("");
   return true;
