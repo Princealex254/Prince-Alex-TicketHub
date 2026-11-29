@@ -209,8 +209,68 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,70,229,.35);ou
 .alert.ok{background:var(--okbg);color:var(--okink)}
 .alert.err{background:var(--errbg);color:var(--errink)}
 .alert.info{background:var(--infobg);color:var(--brand-700)}
+/* Checkout refinement */
+body.checkout-page{background:
+  radial-gradient(circle at 88% 0%,rgba(124,58,237,.08),transparent 30rem),
+  linear-gradient(180deg,#fbfbff 0%,var(--bg) 42%,var(--bg) 100%)}
+.checkout-page .sh{background:rgba(251,251,255,.82);border-bottom-color:rgba(230,232,240,.85)}
+.checkout-page main{padding-bottom:32px}
+.checkout-heading{display:block;padding-top:34px!important}
+.checkout-heading > div:nth-child(2){display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.checkout-heading h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.05em;margin-bottom:8px}
+.checkout-heading p{max-width:560px;font-size:1rem}
+.secure-pill{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:var(--okink);background:var(--okbg);border:1px solid #c9efdf;border-radius:var(--pill);padding:8px 12px;font-size:.78rem;font-weight:700}
+.secure-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.steps-mini{position:relative;gap:0;justify-content:space-between;margin:0 0 2px;padding:4px 0 12px;max-width:760px}
+.steps-mini::before{content:"";position:absolute;left:8px;right:8px;top:17px;height:1px;background:var(--line);z-index:0}
+.steps-mini span{position:relative;z-index:1;background:var(--bg);border:0;padding:5px 10px;color:var(--faint)}
+.steps-mini span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:#d7dbea;vertical-align:-1px}
+.steps-mini span[aria-current="step"]{background:var(--bg);color:var(--brand-700)}
+.steps-mini span[aria-current="step"]::before{background:var(--brand-600);box-shadow:0 0 0 4px #e6e5ff}
+.checkout{grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);gap:28px;padding-top:22px}
+.checkout > .card{border-color:rgba(216,219,233,.9);box-shadow:0 18px 50px rgba(27,31,66,.08)}
+.checkout > section.card{padding:32px}
+.checkout > aside.card{position:sticky;top:88px;padding:26px}
+.checkout > section.card h2{font-size:1.45rem!important;letter-spacing:-.03em}
+.checkout > section.card h3{font-size:1.05rem!important;letter-spacing:-.01em}
+.checkout .field{margin-bottom:18px}
+.checkout .field label{font-size:.82rem;letter-spacing:.01em}
+.checkout input{border-color:#dfe2ed;border-radius:12px;padding:13px 14px;min-height:48px;transition:border-color .16s ease,box-shadow .16s ease}
+.checkout input:focus{box-shadow:0 0 0 4px rgba(79,70,229,.1)}
+.checkout .hint{font-size:.76rem}
+.checkout .divider{margin:26px 0 22px}
+.checkout .btn-primary{min-height:52px;font-size:1rem;box-shadow:0 10px 24px rgba(79,70,229,.26)}
+.checkout .back-link{display:block;text-align:center;margin-top:16px;font-size:.85rem;color:var(--muted)}
+.checkout aside{background:linear-gradient(160deg,#fff 0%,#fbfaff 100%)}
+.checkout aside::before{content:"";display:block;width:48px;height:4px;border-radius:99px;background:linear-gradient(90deg,var(--brand-600),var(--accent));margin-bottom:18px}
+.checkout aside h2{font-size:1.3rem!important}
+.checkout #eventLine{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:8px!important}
+.checkout #eventLine img{border-radius:16px!important;box-shadow:0 8px 20px rgba(27,31,66,.1)}
+.checkout .line{padding:13px 0;font-size:.9rem}
+.checkout .total{font-size:1.4rem;padding-top:20px;margin-top:10px}
+.checkout .total span:last-child{color:var(--brand-700)}
+.checkout .trust-line{background:rgba(238,242,255,.7);border:1px solid #e2e6ff;border-radius:12px;padding:11px 12px;margin-top:8px;font-size:.8rem}
+.checkout .trust-line::before{margin-top:5px}
+.checkout-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.72rem;text-align:center}
+.checkout-trust span{display:flex;flex-direction:column;gap:4px;align-items:center}
+.checkout-trust strong{font-size:.9rem;color:var(--ink)}
+@media(max-width:980px){
+  .checkout > aside.card{position:static}
+}
+@media(max-width:640px){
+  .checkout-heading{padding-top:24px!important}
+  .checkout-heading > div:nth-child(2){display:block}
+  .secure-pill{margin-top:14px}
+  .steps-mini{overflow:hidden;font-size:.68rem}
+  .steps-mini span{padding:5px 3px}
+  .steps-mini span::before{margin-right:3px;width:8px;height:8px}
+  .checkout{gap:16px;padding-top:14px}
+  .checkout > section.card,.checkout > aside.card{padding:22px 18px}
+  .checkout-trust{grid-template-columns:1fr}
+  .checkout-trust span{flex-direction:row;justify-content:center}
+}
 </style></head>
-<body><header class="sh">
+<body class="checkout-page"><header class="sh">
   <div class="container sh-in">
     <a class="logo" href="/" aria-label="Prince Alex TicketHub, powered by Prince Alex Digital">
       <span class="logo-mark" aria-hidden="true">PAT</span>
@@ -226,10 +286,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,70,229,.35);ou
     </nav>
   </div>
 </header><main id="main">
-  <div class="container" style="padding-top:20px">
+  <div class="container checkout-heading">
     <div class="steps-mini" aria-label="Checkout progress"><span>1. Choose tickets</span><span aria-current="step">2. Your details</span><span>3. Payment</span><span>4. Ticket</span></div>
-    <h1 style="font-size:1.5rem">Checkout</h1>
-    <p class="muted small" style="margin:0">Enter the details of the person attending. Their ticket will be issued to this name.</p>
+    <div>
+      <div class="eyebrow">Almost there</div>
+      <h1>Complete your booking</h1>
+      <p class="muted" style="margin:0">Secure your place in less than a minute. Your ticket will be issued to the attendee details below.</p>
+    </div>
+    <span class="secure-pill">Secure checkout</span>
   </div>
   <div class="container" id="pageState" aria-live="polite"></div>
   <div class="container checkout hidden" id="checkoutWrap">
@@ -298,6 +362,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(79,70,229,.35);ou
       <button class="btn btn-primary btn-block btn-lg" type="button" id="payBtn" style="margin-top:18px">Pay now</button>
       <p class="tiny faint" id="termsLine" style="margin:12px 0 0">By paying you accept our <a href="/terms/" target="_blank" rel="noopener">Terms of Service</a> and the organizer's event terms.</p>
       <a class="back-link" href="#" id="backLink">&larr; Back to the event</a>
+      <div class="checkout-trust" aria-label="Checkout benefits">
+        <span><strong>Secure</strong>Encrypted payment</span>
+        <span><strong>Fast</strong>Instant confirmation</span>
+        <span><strong>Helpful</strong>Support when you need it</span>
+      </div>
     </section>
     <aside class="card pad-lg" aria-labelledby="orderTitle">
       <h2 id="orderTitle" style="font-size:1.15rem">Order summary</h2>
